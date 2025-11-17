@@ -7,10 +7,11 @@ import (
 
 // Config holds all configuration for the application.
 type Config struct {
-	DatabaseURL string
-	JWTSecret   string
-	ServerPort  string
-	JWTExpiry   time.Duration
+	DatabaseURL    string
+	JWTSecret      string
+	ServerPort     string
+	JWTExpiry      time.Duration
+	FrontendDevURL string
 }
 
 // Load loads configuration from environment variables.
@@ -34,10 +35,16 @@ func Load() *Config {
 		port = "3002"
 	}
 
+	frontendDevURL := os.Getenv("FRONTEND_DEV_URL")
+	if frontendDevURL == "" {
+		frontendDevURL = "http://localhost:3000"
+	}
+
 	return &Config{
-		DatabaseURL: dbURL,
-		JWTSecret:   jwtSecret,
-		ServerPort:  port,
-		JWTExpiry:   72 * time.Hour, // Keep this configurable if needed
+		DatabaseURL:    dbURL,
+		JWTSecret:      jwtSecret,
+		ServerPort:     port,
+		JWTExpiry:      72 * time.Hour, // Keep this configurable if needed
+		FrontendDevURL: frontendDevURL,
 	}
 }
