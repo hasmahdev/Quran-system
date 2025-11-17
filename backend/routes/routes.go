@@ -49,4 +49,8 @@ func SetupRoutes(app *fiber.App, jwtSecret string) {
 
 	// Student Management
 	protected.Get("/students/me", studentHandler.GetMyData)
+
+	// Admin routes
+	admin := protected.Group("/admin")
+	admin.Get("/customers", userHandler.GetCustomers)
 }

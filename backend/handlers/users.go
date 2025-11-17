@@ -78,3 +78,12 @@ func (h *UserHandler) DeleteUser(c *fiber.Ctx) error {
 
 	return c.SendStatus(fiber.StatusNoContent)
 }
+
+// GetCustomers handles the request to get all customers.
+func (h *UserHandler) GetCustomers(c *fiber.Ctx) error {
+	users, err := h.service.GetUsers(c.Context(), "")
+	if err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{"error": "failed to get users"})
+	}
+	return c.JSON(users)
+}
